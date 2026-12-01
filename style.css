@@ -108,17 +108,9 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 10px; }
   align-items: center;
   min-height: 392px;
   padding: clamp(1.4rem, 6vw, 4.5rem);
-  background: radial-gradient(ellipse at 80% 85%, #544272, transparent 58%), radial-gradient(circle at 80% 15%, #2d2c59, #17172d 65%);
+  background: linear-gradient(90deg, #151528 8%, #151528c4 55%, #1515280a),
+    #181a35 url("assets/training-room.jpg") right 42% / cover no-repeat;
 }
-.prologue::after {
-  content: "";
-  position: absolute;
-  z-index: -2;
-  inset: 0;
-  background: radial-gradient(1px 1px at 27px 11px, #e9dfff, transparent) 0 0 / 79px 67px, radial-gradient(1px 1px at 12px 9px, #928eb0, transparent) 0 0 / 39px 31px;
-}
-.moon { position: absolute; z-index: -1; right: 4%; top: 7%; width: min(28%, 300px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 31% 28%, #f5dcd1, #af85b8 51%, #4c3869 81%); box-shadow: 0 0 55px #c9a7f03c; }
-.prologue.arena .moon { background: radial-gradient(circle at 38% 31%, #e4f784, #83a789 54%, #3b5474 82%); }
 .story-copy { max-width: 52ch; padding: 1rem; border-left: 2px solid var(--lavender); background: #141428df; font-size: 1.1rem; }
 .story-copy button { margin-top: 1.15rem; }
 .game-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1rem; align-items: stretch; }

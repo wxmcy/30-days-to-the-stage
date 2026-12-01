@@ -1,26 +1,6 @@
 import { athlete, sign } from "./athlete.js";
 
 const get = (id) => document.getElementById(id);
-const chapters = [
-  {
-    location: "Unknown orbit",
-    title: "That is definitely a second moon.",
-    paragraphs: [
-      "Your alarm goes off. You reach for your phone and scoop up a handful of purple sand. Overhead, one moon is setting. Another is still climbing.",
-      "Something buzzes under your pillow. A silver ticket reads EARTHBOUND PASSENGER. On the back is a map to an arena.",
-    ],
-    next: "Follow the map",
-  },
-  {
-    location: "Arena box office",
-    title: "One seat back to Earth.",
-    paragraphs: [
-      "The clerk slides a pair of posing trunks across the counter. “The portal opens in thirty days. Only the bodybuilding champion gets through.”",
-      "A notice on the wall says the judges score each athlete’s most developed muscle group. Your name is already stitched into the waistband.",
-    ],
-    next: "Enter the gym",
-  },
-];
 const groups = [
   { name: "Arms", exercise: "Biceps curl", form: "Your elbows stay close when you curl", question: "Do my arms look that big when I flex?" },
   { name: "Chest", exercise: "Chest press", form: "Your presses travel in a steadier line", question: "Does my chest fill the frame the way theirs does?" },
@@ -35,7 +15,6 @@ const trainingTotal = 30;
 
 function newRun() {
   return {
-    page: 0,
     sessions: 0,
     counts: [0, 0, 0],
     pick: -1,
@@ -76,18 +55,6 @@ function focusHeading(id = "chapter-title") {
   window.scrollTo(0, 0);
 }
 
-function renderStory() {
-  const { location, title, paragraphs, next } = chapters[run.page];
-  setHeading(location, title);
-  get("passage").replaceChildren(...paragraphs.map((text) => {
-    const paragraph = document.createElement("p");
-    paragraph.textContent = text;
-    return paragraph;
-  }));
-  get("prologue").classList.toggle("arena", run.page === 1);
-  get("next-page").textContent = next;
-}
-
 function blockSize() {
   const nextStop = [...mirrorDays, trainingTotal].find((day) => day > run.sessions);
   return Math.min(5, nextStop - run.sessions);
@@ -124,7 +91,7 @@ function renderMirror() {
   setHeading(`After day ${String(run.sessions).padStart(2, "0")}`, "The training mirror");
   get("mirror-title").textContent = middle ? "A new poster went up." : "Check the last rep.";
   get("mirror-intro").textContent = middle
-    ? "The contest poster is right beside your reflection. Try looking at both."
+    ? "The gym put up a poster featuring last year’s winner. Look at your form, then see what you notice with the poster in view."
     : "You glance at the mirror during your last set.";
   get("lenses").hidden = !middle;
   updateLens();
@@ -209,9 +176,9 @@ function renderFinal() {
   get("stage-picture").setAttribute("aria-label", lineup.map(({ name, score }) => `${name}, ${score} points`).join(". "));
   get("result-title").textContent = `${["First", "Second", "Third"][place - 1]} place · ${you.score} points`;
   get("result-story").textContent = place === 1
-    ? "The portal opens onto your own bedroom. You step through, still wearing the posing trunks."
-    : "The champion steps through. The portal folds shut. The clerk hands you a ticket for next season.";
-  get("result-rule").textContent = "The judges award two points per session in your most-trained muscle group, plus 49 base points. Ties go to returning competitors.";
+    ? "You take a photo with the trophy. At your next workout, the mirror is right where you left it."
+    : "You fold your scorecard into your gym bag. At your next workout, the mirror is right where you left it.";
+  get("result-rule").textContent = "The judges score your biggest visible muscle gain. The game models it by adding two points per session in your most-trained group to a base of 49. Ties go to returning competitors.";
   get("totals").innerHTML = groups.map(({ name }, index) => {
     const count = run.counts[index];
     return `<li><span>${name}</span><meter aria-label="${name} sessions" min="0" max="30" value="${count}"></meter><span>${count}</span></li>`;
@@ -229,7 +196,7 @@ function renderGame(moveFocus = false) {
   get("final").hidden = phase !== "final";
 
   if (phase === "story") {
-    renderStory();
+    setHeading("Local bodybuilding show", "You put your name down.");
   } else if (phase === "final") {
     renderFinal();
   } else {
@@ -255,9 +222,8 @@ function navigate() {
 }
 
 get("rival-body").innerHTML = athlete(rivals[0].counts, rivals[0].kit, rivals[0].skin);
-get("next-page").addEventListener("click", () => {
-  run.page++;
-  if (run.page === chapters.length) run.phase = "training";
+get("enter-gym").addEventListener("click", () => {
+  run.phase = "training";
   renderGame(true);
 });
 get("recover").addEventListener("click", () => train(1));
