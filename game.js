@@ -1,4 +1,4 @@
-import { athlete, sign } from "./athlete.js";
+import { athlete, sign } from "./athlete.js?v=plain-gym";
 
 const get = (id) => document.getElementById(id);
 const groups = [
@@ -7,8 +7,8 @@ const groups = [
   { name: "Legs", exercise: "Squat", form: "Your knees track more evenly as you squat", question: "Do my shoulders look wide enough beside theirs?" },
 ];
 const rivals = [
-  { name: "Quadfather", counts: [4, 7, 19], kit: "#b8acff", skin: "#a96f56" },
-  { name: "Lady Lat", counts: [6, 15, 9], kit: "#ff9c88", skin: "#f0b795" },
+  { name: "Alex", counts: [4, 7, 19], kit: "#b8acff", skin: "#a96f56" },
+  { name: "Maya", counts: [6, 15, 9], kit: "#ff9c88", skin: "#f0b795" },
 ];
 const mirrorDays = [1, 15];
 const trainingTotal = 30;
@@ -19,11 +19,11 @@ function newRun() {
     counts: [0, 0, 0],
     pick: -1,
     last: -1,
-    phase: "story",
+    phase: "training",
     lens: "form",
     viewedComparison: false,
     mirrorObservation: "",
-    message: "Your first session starts here.",
+    message: "Your first session starts here. The judges at your local show will look for visible muscle gains.",
   };
 }
 
@@ -167,10 +167,9 @@ function renderFinal() {
   }));
   const [, you] = lineup;
   const place = 1 + lineup.filter((entry) => entry !== you && entry.score >= you.score).length;
-  const spotlights = '<path d="M-120 0L-169 160H-52L-96 0ZM-10 0L-59 160H59L10 0ZM96 0L52 160H169L120 0Z" fill="#f6d9a2" opacity=".14"/>';
-  get("stage-picture").innerHTML = spotlights + lineup.map((entry, index) => {
+  get("stage-picture").innerHTML = lineup.map((entry, index) => {
     const x = (index - 1) * 108;
-    return `<g transform="translate(${x} 7) scale(.73)"><g class="arrival">${athlete(entry.counts, entry.kit, entry.skin)}</g></g>`
+    return `<g transform="translate(${x} 7) scale(.73)">${athlete(entry.counts, entry.kit, entry.skin)}</g>`
       + sign(x, 161, entry.name, 10) + sign(x, 176, `${entry.score} PTS`, 9);
   }).join("");
   get("stage-picture").setAttribute("aria-label", lineup.map(({ name, score }) => `${name}, ${score} points`).join(". "));
@@ -188,16 +187,12 @@ function renderFinal() {
 
 function renderGame(moveFocus = false) {
   const { phase, sessions } = run;
-  get("progress-block").hidden = phase === "story";
   get("progress").value = sessions;
   get("progress-label").textContent = `${sessions} of 30 sessions complete`;
-  get("prologue").hidden = phase !== "story";
   get("training").hidden = phase !== "training" && phase !== "mirror";
   get("final").hidden = phase !== "final";
 
-  if (phase === "story") {
-    setHeading("Local bodybuilding show", "You put your name down.");
-  } else if (phase === "final") {
+  if (phase === "final") {
     renderFinal();
   } else {
     renderGym();
@@ -222,10 +217,6 @@ function navigate() {
 }
 
 get("rival-body").innerHTML = athlete(rivals[0].counts, rivals[0].kit, rivals[0].skin);
-get("enter-gym").addEventListener("click", () => {
-  run.phase = "training";
-  renderGame(true);
-});
 get("recover").addEventListener("click", () => train(1));
 get("repeat").addEventListener("click", () => train(blockSize()));
 get("form-lens").addEventListener("click", () => {

@@ -4,16 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A short interactive bodybuilding story about mirrors, comparison, and what counts as progress.">
-  <meta name="theme-color" content="#111120">
+  <meta name="theme-color" content="#f7f7f4">
   <title>30 Days to the Stage · WCWP 100</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23e4f784'/%3E%3Cpath d='M24 7q1 15 17 17-16 2-17 17Q23 26 7 24 23 23 24 7' fill='%23111120'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="game.js"></script>
+  <link rel="stylesheet" href="style.css?v=plain-gym">
+  <script type="module" src="game.js?v=plain-gym"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header frame">
-    <a class="brand" href="#home"><span aria-hidden="true">✦</span> 30 Days to the Stage</a>
+    <a class="brand" href="#home">30 Days to the Stage</a>
     <nav aria-label="Main">
       <a id="project-link" href="#project">About the project</a>
       <a class="nav-play" id="play-link" href="#play">Play</a>
@@ -24,19 +23,18 @@
       <section class="hero" aria-labelledby="title">
         <div class="hero-copy">
           <p class="eyebrow">WCWP 100 <span>·</span> Project 3</p>
-          <h1 id="title" tabindex="-1">30 Days to<br>the <em>Stage.</em></h1>
-          <p class="lede">Your first bodybuilding show is thirty days away. As you train, notice what you start looking for in the gym mirror.</p>
+          <h1 id="title" tabindex="-1">30 Days to the Stage</h1>
+          <p class="lede">You sign up for your first local bodybuilding show. You have 30 days to train at your regular gym.</p>
           <div class="hero-actions">
             <a class="button primary" href="#play">Start the game</a>
             <span>About 3 minutes</span>
           </div>
         </div>
-        <span class="image-label">The training room</span>
       </section>
       <section class="project" id="project" aria-labelledby="project-title">
         <div>
           <p class="eyebrow">Behind the game</p>
-          <h2 id="project-title" tabindex="-1">What counts<br>as progress?</h2>
+          <h2 id="project-title" tabindex="-1">What counts as progress?</h2>
         </div>
         <div>
           <p>I made this game for anyone who has walked into a gym and wondered whether they looked like they belonged. It grew out of my WP2 essay, <cite>How Gyms Shape Our Body Image</cite>, and a question I kept coming back to. How does a quick form check turn into judging how your body looks?</p>
@@ -52,17 +50,9 @@
           <p class="eyebrow" id="chapter-label"></p>
           <h1 id="chapter-title" tabindex="-1"></h1>
         </div>
-        <div class="progress-block" id="progress-block" hidden>
+        <div class="progress-block">
           <label for="progress" id="progress-label"></label>
           <progress id="progress" max="30" value="0"></progress>
-        </div>
-      </div>
-
-      <div class="prologue" id="prologue" hidden>
-        <div class="story-copy">
-          <p>There’s a flyer in the gym for a local bodybuilding show. You’ve never competed before, but you sign up for the novice division. Check-in is in thirty days.</p>
-          <p>The flyer says the judges will reward the biggest visible muscle gains. You head to the weight room for your first session.</p>
-          <button class="primary" id="enter-gym" type="button">Enter the gym</button>
         </div>
       </div>
 

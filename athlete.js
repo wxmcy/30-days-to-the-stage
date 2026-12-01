@@ -17,4 +17,4 @@ export function athlete(stats,kit,skin='#df9669',active=-1){
  }
  return '<g stroke="#623c34" stroke-width="1.4">'+muscle(2,legs)+egg(0,98,25,34,skin)+'<path d="M-23 117 Q0 123 23 117 L22 133 L0 142 L-22 133Z" fill="'+kit+'"/>'+egg(0,62,9,12,skin)+egg(0,42,15,19,skin)+'<path d="M-15 42 Q-22 17 0 19 Q20 16 15 37 L9 30 Q-1 35 -10 30Z" fill="#372c32"/><path d="M-8 41h4m8 0h4m-12 9q4 3 8 0" fill="none" stroke-width="2"/>'+muscle(1,pecs)+muscle(0,arms)+'</g>';
 }
-export const sign=(x,y,str,size=9)=>'<text x="'+x+'" y="'+y+'" fill="#fff7da" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="'+size+'">'+str+'</text>';
+export const sign=(x,y,str,size=9)=>'<text x="'+x+'" y="'+y+'" fill="#302f2b" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="'+size+'">'+str+'</text>';
